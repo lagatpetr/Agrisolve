@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: micro-trap-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --timeout 120 app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: micro-trap-db
+          property: connectionString
+databases:
+  - name: micro-trap-db
+    plan: free
